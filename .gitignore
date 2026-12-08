@@ -1,0 +1,39 @@
+node_modules/
+data/backup/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/test_qrs/
+data/screenshots/
+data/tickets_export.*
+data/temp_*
+*.log
+.DS_Store
+Thumbs.db
+data/test-qr-print.html
+
+# Chứng chỉ SSL tự sinh theo IP LAN khi chạy server - KHÔNG commit private key
+certs/
+
+# DỮ LIỆU VÉ THẬT - TUYỆT ĐỐI KHÔNG ĐƯA LÊN INTERNET / GIT
+data/
+*.db
+*.db-wal
+*.db-shm
+*.xlsx
+*.xls
+/*.csv
+/*.json
+!/package.json
+!/package-lock.json
+tickets*.json
+tickets*.csv
+!tests/fixtures/tickets.json
+*Orders*.json
+*orders*.json
+# File vé mẫu (dữ liệu GIẢ) được phép commit
+!/sample-tickets.json
+
+# Goi phat hanh (kem Node.js + thu vien, rat nang) va Node portable tu tai
+release/
+runtime/

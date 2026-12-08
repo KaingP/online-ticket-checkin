@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mã QR Soát Vé - Hùng Vương Concert: GAME ON</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #FCF1F2;
+      color: #2D1618;
+      min-height: 100vh;
+    }
+    header {
+      background: #AF1C2B;
+      color: #FFFFFF;
+      padding: 16px 32px;
+      margin-bottom: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    header::before, header::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; width: 110px;
+      pointer-events: none;
+      background-image:
+        linear-gradient(45deg, rgba(120, 12, 24, 0.32) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(120, 12, 24, 0.32) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(120, 12, 24, 0.32) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(120, 12, 24, 0.32) 75%);
+      background-size: 24px 24px;
+      background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+    }
+    header::before { left: 0; -webkit-mask-image: linear-gradient(to right, rgba(0,0,0,0.95), transparent); mask-image: linear-gradient(to right, rgba(0,0,0,0.95), transparent); }
+    header::after { right: 0; -webkit-mask-image: linear-gradient(to left, rgba(0,0,0,0.95), transparent); mask-image: linear-gradient(to left, rgba(0,0,0,0.95), transparent); }
+    .brand { position: relative; z-index: 1; text-align: center; }
+    .brand-sub { font-size: 11px; font-weight: 600; letter-spacing: 1.4px; color: rgba(255,255,255,0.92); text-transform: uppercase; }
+    h1 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 0.8px;
+      margin: 2px 0 4px;
+      color: #FFFFFF;
+    }
+    p.subtitle {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 13px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px 40px;
+    }
+    .qr-card {
+      background: #FFFFFF;
+      border: 1px solid #E2C4C7;
+      border-radius: 14px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(175, 28, 43, 0.06);
+      page-break-inside: avoid;
+    }
+    .qr-img-box img {
+      width: 220px;
+      height: 220px;
+    }
+    .qr-code-text {
+      font-family: monospace;
+      font-size: 16px;
+      font-weight: bold;
+      color: #AF1C2B;
+      margin: 8px 0 4px 0;
+    }
+    .qr-info {
+      font-size: 13px;
+      margin-bottom: 12px;
+      color: #2D1618;
+    }
+    .qr-expected {
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+    @media print {
+      body { background: #fff; }
+      header { background: #AF1C2B !important; -webkit-print-color-adjust: exact; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-sub">HÙNG VƯƠNG CONCERT</div>
+      <h1>GAME ON • MÃ QR KIỂM THỬ</h1>
+      <p class="subtitle">Bảng Mã QR Kiểm Thử Hệ Thống Soát Vé Offline LAN</p>
+    </div>
+  </header>
+  <div class="grid">
+    
+      <div class="qr-card">
+        <div class="qr-img-box">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEECAYAAADOCEoKAAAAAklEQVR4AewaftIAAATaSURBVO3BQY4kBw4EsJBQ//9y7Bx09SIPaVS3h+T0jwD8sQE4G4CzATgbgLMBOBuAswE4G4CzATgbgLMBOBuAswE4G4CzATgbgLMBOBuAswE4G4Dzyb9gZsL/1zZvm5m8rW2+ZWbC/9c2b9oAnA3A2QCcDcDZAJwNwNkAnA3A2QCcDcD55Mva5r9kZvKmmcnb2uapmckTbfMtbfNfMjP5lg3A2QCcDcDZAJwNwNkAnA3A2QCcDcD55JeYmXxL23xL2zw1M3liZvK2mclTbfMtM5NvaZufbgNwNgBnA3A2AGcDcDYAZwNwNgBnA3A+gRe0Db/fBuBsAM4G4GwAzgbgbADOBuBsAM4G4GwAzif8aDOTp9rmiZnJU23zxMzkqbbhZ9oAnA3A2QCcDcDZAJwNwNkAnA3A2QCcT36JtvkbtQ3vaRv+2QbgbADOBuBsAM4G4GwAzgbgbADOBuBsAM4nXzYz4Z/NTJ5qm7/RzIR3bADOBuBsAM4G4GwAzgbgbADOBuBsAM70j/CfMDP5DdqGn2kDcDYAZwNwNgBnA3A2AGcDcDYAZwNwPvkXzEyeapsnZiZPtM1TM5Mn2uapmckTbfMtbfPUzOSJtvkNZiZPtM3bZiZPtM23bADOBuBsAM4G4GwAzgbgbADOBuBsAM4G4HzyZTOTJ9rmbW3zxMzkqbb56WYmT7XNTzcz4R0bgLMBOBuAswE4G4CzATgbgLMBOBuA88m/oG3eNjN5om2+aWbyN5qZPNU239I2b5qZ/JdsAM4G4GwAzgbgbADOBuBsAM4G4GwAzgbgfPJLtM0TM5On2uaJtvkNZibf0jZvm5l8y8zkbW3z020AzgbgbADOBuBsAM4G4GwAzgbgbADOJ/+CmclTbfPEzORtM5Mn2uapmckTbfO2tnliZvK2mclTbfMtM5Mn2uaJmcnbZiZPtc2bNgBnA3A2AGcDcDYAZwNwNgBnA3A2AGcDcD75F7TN29rmN2ibN81MnmqbJ9rmqZnJE23z1MzkibZ5YmbyVNs8MTP5G20AzgbgbADOBuBsAM4G4GwAzgbgbADO9I+8bGbC/9c23zIzeVvbvG1m8kTbPDUzeaJt/kYbgLMBOBuAswE4G4CzATgbgLMBOBuA88mXtc1/yczkp2ubp2YmT8xM3tY2T8xMnmqbJ2Ymb2ubJ2YmT7XNmzYAZwNwNgBnA3A2AGcDcDYAZwNwNgBnA3A++SVmJt/SNt8yM/kN2uZtM5Mn2uapmcm3zEx+ug3A2QCcDcDZAJwNwNkAnA3A2QCcDcD5hB+tbd42M/mmmckTbfMtbfO2mckTbfMtG4CzATgbgLMBOBuAswE4G4CzATgbgPMJP9rM5G1t87aZyVNt88TM5Im2eaptnpiZvK1tnpiZPNU2b9oAnA3A2QCcDcDZAJwNwNkAnA3A2QCcDcD55Jdom79R2zw1M3nbzOSJtnlb27xtZvJE2zwxM3lqZvLTbQDOBuBsAM4G4GwAzgbgbADOBuBsAM4nXzYz4Z/NTJ5qm7e1zRMzk6fa5omZydva5omZydva5omZybdsAM4G4GwAzgbgbADOBuBsAM4G4GwAzgbgTP8IwB8bgLMBOBuAswE4G4CzATgbgLMBOBuAswE4G4CzATgbgLMBOBuAswE4G4CzATgbgPM/hpsdIYfKthsAAAAASUVORK5CYII=" alt="QR HVC-DEMO04-1004">
+        </div>
+        <div class="qr-code-text">HVC-DEMO04-1004</div>
+        <div class="qr-info">
+          <strong>Nguyễn Hoàng Nam</strong> • Vé 1/2<br>
+          <span style="font-size:12px; color:#785A5E;">Vé Điện Tử (Player Pass QR) (ORD-100000001)</span>
+          
+        </div>
+        <div class="qr-expected" style="background:#059669; color:#fff;">
+          Dự kiến: OK (Hợp lệ, cho vào)
+        </div>
+      </div>
+    
+      <div class="qr-card">
+        <div class="qr-img-box">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEECAYAAADOCEoKAAAAAklEQVR4AewaftIAAAS8SURBVO3BQZIkB44EMCct//9l3z7wKlkcUhtVPQCmfwTgjw3A2QCcDcDZAJwNwNkAnA3A2QCcDcDZAJwNwNkAnA3A2QCcDcDZAJwNwNkAnA3A2QCcT/4DMxP+Xds8MTN5qm2emJl8W9t828yEf9c237QBOBuAswE4G4CzATgbgLMBOBuAswE4G4Dzycva5m8yM3nLzOSJtvm2mclTbfNNbfM3mZm8ZQNwNgBnA3A2AGcDcDYAZwNwNgBnA3A++SVmJm9pm7e0zZtmJk+0zW8wM3lL2/x0G4CzATgbgLMBOBuAswE4G4CzATgbgPMJP9rM5Nva5qm2eWJm8lTb8DNtAM4G4GwAzgbgbADOBuBsAM4G4GwAzgbgfMKP1jbfNjP5trbh99sAnA3A2QCcDcDZAJwNwNkAnA3A2QCcT36JtuHfzUzeMjN5qm3e0jb8sw3A2QCcDcDZAJwNwNkAnA3A2QCcDcDZAJxPXjYz4Z/NTJ5qmydmJk+1zRMzk7fMTPiODcDZAJwNwNkAnA3A2QCcDcDZAJwNwPnkP9A2/Fxt89TM5C1tw/+vDcDZAJwNwNkAnA3A2QCcDcDZAJwNwPnkPzAzeaptnpiZfFvbPDEzeUvbPDUzeaJtfoOZyRNt820zkyfa5qmZybe1zTdtAM4G4GwAzgbgbADOBuBsAM4G4GwAzgbgfPJLtM1v0DbfNDPh381M3jIzeaptfroNwNkAnA3A2QCcDcDZAJwNwNkAnA3A+eSXmJm8pW2empm8pW3e0jbf1jZPzEze0jZPzUyeaJu3bADOBuBsAM4G4GwAzgbgbADOBuBsAM4G4Ez/yItmJk+0zRMzkze1zU83M/m2tvkNZiZPtM0TM5On2uan2wCcDcDZAJwNwNkAnA3A2QCcDcDZAJxPXtY2b2mbJ2YmT81Mnmibb5uZPNE23zYzeaptnpiZPNE2T7UN/2wDcDYAZwNwNgBnA3A2AGcDcDYAZwNwNgDnk79M23xb27xlZvKmmckTbfPUzOSnm5l828zkibZ5ywbgbADOBuBsAM4G4GwAzgbgbADOBuBM/8iXzUz4d23zxMzkb9M2b5mZPNE2T8xM3tQ237QBOBuAswE4G4CzATgbgLMBOBuAswE4n7ysbf4mM5Ofrm3+JjOTp9rmm9rmqZnJT7cBOBuAswE4G4CzATgbgLMBOBuAswE4G4DzyS8xM3lL27ylbb5tZvJU2zwxM3mqbZ6YmTzRNnzHBuBsAM4G4GwAzgbgbADOBuBsAM4G4HzCjzYzeapt3tI2T81MnmibJ2YmT7XNEzOTJ9rm29rmLRuAswE4G4CzATgbgLMBOBuAswE4G4DzCXzBzOSptnnLzOSbZiZPtc1PtwE4G4CzATgbgLMBOBuAswE4G4CzATgbgPPJL9E2/4va5qmZybfNTJ5om6dmJj9d2zwxM/mbbADOBuBsAM4G4GwAzgbgbADOBuBsAM4nL5uZ8M9mJm9qm29rm2+amTzVNk/MTJ5om6dmJk+0zVs2AGcDcDYAZwNwNgBnA3A2AGcDcDYAZwNwpn8E4I8NwNkAnA3A2QCcDcDZAJwNwNkAnA3A2QCcDcDZAJwNwNkAnA3A2QCcDcDZAJwNwPk/AzwXD8TXpZsAAAAASUVORK5CYII=" alt="QR HVC-DEMO04-U755">
+        </div>
+        <div class="qr-code-text">HVC-DEMO04-U755</div>
+        <div class="qr-info">
+          <strong>Nguyễn Hoàng Nam</strong> • Vé 2/2<br>
+          <span style="font-size:12px; color:#785A5E;">Vé Điện Tử (Player Pass QR) (ORD-100000001)</span>
+          
+        </div>
+        <div class="qr-expected" style="background:#059669; color:#fff;">
+          Dự kiến: OK (Hợp lệ, cho vào)
+        </div>
+      </div>
+    
+      <div class="qr-card">
+        <div class="qr-img-box">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEECAYAAADOCEoKAAAAAklEQVR4AewaftIAAASRSURBVO3BMXIbCQwEwMEU//9lnAOkdm1AHyW5u2d/CcAvDcBpAE4DcBqA0wCcBuA0AKcBOA3AaQBOA3AagNMAnAbgNACnATgNwGkATgNwGoDzyl8wM+HPdjefMjN5t93Nu81M+LPdzTs1AKcBOA3AaQBOA3AagNMAnAbgNACnATivfNju5ieZmXzKzOTddjdf3e7mJ5mZfEoDcBqA0wCcBuA0AKcBOA3AaQBOA3Be+SZmJp+yu/mUmclTu5snZiZPzUye2N18BzOTT9ndfHUNwGkATgNwGoDTAJwG4DQApwE4DcB5hR9jZvLE7uapmQn/jgbgNACnATgNwGkATgNwGoDTAJwG4DQA5xX+OTOTd5uZPLW74WtqAE4DcBqA0wCcBuA0AKcBOA3AaQDOK9/E7oY/2918yszkO9jd8HsNwGkATgNwGoDTAJwG4DQApwE4DcBpAM4rHzYz4f81M3lqd/PVzUx4jwbgNACnATgNwGkATgNwGoDTAJwG4Mz+Er6smclPs7vha2oATgNwGoDTAJwG4DQApwE4DcBpAM4rf8HM5KndzRMzk59kd/PE7uY7mJm828zkJ9ndfHUNwGkATgNwGoDTAJwG4DQApwE4DcBpAM4rf8Hu5t12N0/MTN5td/NuM5MndjdPzUzebXfzbjOTJ3Y3T8xMntrdPDEz+Rc1AKcBOA3AaQBOA3AagNMAnAbgNADnlb9gZvLU7uaJmcl3MDP56nY3T81MntjdvNvM5Indzbvtbp6YmTw1M3m33c07NQCnATgNwGkATgNwGoDTAJwG4DQApwE4r3wTu5snZiaftLv56mYmT+1uPmV3824zkyd2N0/sbp6amTyxu/mUBuA0AKcBOA3AaQBOA3AagNMAnAbgvPLD7G6empm828zknXY3nzQzeWJ389TM5IndzRMzk0+ZmTy1u/nqGoDTAJwG4DQApwE4DcBpAE4DcBqA0wCc2V/ClzUz+aTdzRMzk+9gd/MpM5N32928UwNwGoDTAJwG4DQApwE4DcBpAE4DcF75C2Ym/Nnu5ondzVMzk+9gd/NOM5N3m5k8sbt5anfz1TUApwE4DcBpAE4DcBqA0wCcBuA0AOeVD9vd/CQzk3eamTy1u/kOZibvtLt5ambyxO7miZnJU7ubr64BOA3AaQBOA3AagNMAnAbgNACnATgNwHnlm5iZfMru5ieZmTy1u/mU3c0TM5OndjfvtLt5t5nJU7ubd2oATgNwGoDTAJwG4DQApwE4DcBpAM4r8M3tbj5lZvLU7uaJ3c2nNACnATgNwGkATgNwGoDTAJwG4DQA5xV+jJnJp+xuPmVm8tTuht9rAE4DcBqA0wCcBuA0AKcBOA3AaQBOA3Be+SZ2N/+i3c27zUzebWby1O6G35uZPLW7eacG4DQApwE4DcBpAE4DcBqA0wCcBuC88mEzE35vZvLU7uZftLt5t5nJp+xuPqUBOA3AaQBOA3AagNMAnAbgNACnATgNwJn9JQC/NACnATgNwGkATgNwGoDTAJwG4DQApwE4DcBpAE4DcBqA0wCcBuA0AKcBOA3A+Q8u2/kMAmUFRwAAAABJRU5ErkJggg==" alt="QR HVC-PRECHECK-001">
+        </div>
+        <div class="qr-code-text">HVC-PRECHECK-001</div>
+        <div class="qr-info">
+          <strong>Trần Thị Mai</strong> • Vé 1/1<br>
+          <span style="font-size:12px; color:#785A5E;">Vé VIP (Boss Pass QR) (ORD-888888888)</span>
+          
+        </div>
+        <div class="qr-expected" style="background:#d97706; color:#fff;">
+          Dự kiến: DUPLICATE (Vé đã check-in sẵn)
+        </div>
+      </div>
+    
+      <div class="qr-card">
+        <div class="qr-img-box">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEECAYAAADOCEoKAAAAAklEQVR4AewaftIAAASVSURBVO3BMXJbCw4EwAGK978yVsGE+10voIuS3N1zXwLwZQNQG4DaANQGoDYAtQGoDUBtAGoDUBuA2gDUBqA2ALUBqA1AbQBqA1AbgNoA1AagXvkLZib82d3liZnJU3eXJ2Ymn3R3eWJmwp/dXd5pA1AbgNoA1AagNgC1AagNQG0AagNQG4B65cPuLr/JzORTZiZP3F2empk8cXf5lLvLbzIz+ZQNQG0AagNQG4DaANQGoDYAtQGoDUC98kPMTD7l7vIpd5enZiZPzEzebWby1N3lU2Ymn3J3+e42ALUBqA1AbQBqA1AbgNoA1AagNgD1Ct/azOQnuLvw820AagNQG4DaANQGoDYAtQGoDUBtAGoDUK/wrd1dnpqZPHF3gf9nA1AbgNoA1AagNgC1AagNQG0AagNQr/wQdxf+7O7Cn91d+G8bgNoA1AagNgC1AagNQG0AagNQG4DaANQrHzYz4b/NTJ66uzwxM3nq7vLEzOSpu8s7zUx4jw1AbQBqA1AbgNoA1AagNgC1AagNQM19Cd/WzOST7i78OzYAtQGoDUBtAGoDUBuA2gDUBqA2APXKXzAzeeru8sTM5N3uLk/MTD7l7vJuM5OfYGbyxN3l3WYmT9xdnpqZvNvd5Z02ALUBqA1AbQBqA1AbgNoA1AagNgC1Aai5L3mzmcm73V2emJl80t3lXzQzebe7y7vNTD7l7vLdbQBqA1AbgNoA1AagNgC1AagNQG0A6pW/4O7y1Mzku7u7PDUzeeLu8ikzk6fuLt/dzOSpu8sTM5Mn7i5PzUyeuLt8ygagNgC1AagNQG0AagNQG4DaANQGoDYA9coPMTP5Ce4uT8xMnri7PDUz+QnuLk/MTD7l7vLEzOSpu8t3twGoDUBtAGoDUBuA2gDUBqA2ALUBqFf+gpnJbzIzebe7y08wM3ni7vITzEyeuLv8izYAtQGoDUBtAGoDUBuA2gDUBqA2ALUBqLkv4duamTx1d3liZvJud5ffZGbyKXeXT9kA1AagNgC1AagNQG0AagNQG4DaANQrf8HMhD+7u/wEd5d/0d3liZnJb7IBqA1AbQBqA1AbgNoA1AagNgC1AahXPuzu8pvMTL67u8u7zUx+k7vLE3eX32QDUBuA2gDUBqA2ALUBqA1AbQBqA1AbgHrlh5iZfMrd5VPuLk/NTD7l7vJuM5Mn7i5PzUyemJk8cXf5TTYAtQGoDUBtAGoDUBuA2gDUBqA2APUK39rM5Km7yxMzk6fuLu82M3mnmclTd5d3mpm8293lUzYAtQGoDUBtAGoDUBuA2gDUBqA2APUKvMHM5Km7yzvNTJ6amXzK3eW72wDUBqA2ALUBqA1AbQBqA1AbgNoA1AagXvkh7i7/orvLUzOTn2Bm8sTd5Ym7y7vNTP5FG4DaANQGoDYAtQGoDUBtAGoDUBuAeuXDZib8t5nJJ81MfpOZyRN3lydmJk/NTJ64u3zKBqA2ALUBqA1AbQBqA1AbgNoA1AagNgA19yUAXzYAtQGoDUBtAGoDUBuA2gDUBqA2ALUBqA1AbQBqA1AbgNoA1AagNgC1AagNQP0P9c/0GroLn5gAAAAASUVORK5CYII=" alt="QR HVC-CANCELLED-99">
+        </div>
+        <div class="qr-code-text">HVC-CANCELLED-99</div>
+        <div class="qr-info">
+          <strong>Lê Văn Hùng</strong> • Vé 1/1<br>
+          <span style="font-size:12px; color:#785A5E;">Vé Thường (Player Pass QR) (ORD-999999999)</span>
+          
+        </div>
+        <div class="qr-expected" style="background:#dc2626; color:#fff;">
+          Dự kiến: NOT_VALID_STATUS (Vé bị hủy)
+        </div>
+      </div>
+    
+      <div class="qr-card">
+        <div class="qr-img-box">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEECAYAAADOCEoKAAAAAklEQVR4AewaftIAAASnSURBVO3BMXIdCw4EsCZL979yrwOm3zXBeJ9kA5j+EoBfNgBnA3A2AGcDcDYAZwNwNgBnA3A2AGcDcDYAZwNwNgBnA3A2AGcDcDYAZwNwNgBnA3C+8gfMTPi9tvkJZiZPtM3bZib8Xtu8aQNwNgBnA3A2AGcDcDYAZwNwNgBnA3A2AOcrH9Y2f5OZyZtmJj/BzOSptnlT2/xNZiafsgE4G4CzATgbgLMBOBuAswE4G4CzAThf+SFmJp/SNj9B2zwxM/lXzUw+pW2+uw3A2QCcDcDZAJwNwNkAnA3A2QCcDcD5Cn+NmcmntA0/3wbgbADOBuBsAM4G4GwAzgbgbADOBuBsAM5X+Nba5qmZyRNt87aZyVNtw/e0ATgbgLMBOBuAswE4G4CzATgbgLMBOF/5IdqG32ubJ2Ymb2ubn6Bt+G8bgLMBOBuAswE4G4CzATgbgLMBOBuAswE4X/mwmQn/bWbyVNu8rW2emJk81TZvmpnwjg3A2QCcDcDZAJwNwNkAnA3A2QCcDcD5yh/QNvxb2uZtbcP/1wbgbADOBuBsAM4G4GwAzgbgbADOBuB85Q+YmTzVNn+TmckTbfMpbfPUzOSJtnlqZvKmtnnbzORT2uZTNgBnA3A2AGcDcDYAZwNwNgBnA3A2AGcDcL7yB7TNp8xMPqltnpiZfMrM5G0zk59gZvIpbfPEzOSptnnTBuBsAM4G4GwAzgbgbADOBuBsAM4G4Hzlw2Ymn9I2b5uZfMrM5Im2edvM5G1t88TM5Km2edPM5KmZyXe3ATgbgLMBOBuAswE4G4CzATgbgLMBOBuAM/0lL5uZvK1tnpiZfFLbPDEzeaJtPmlm8i9qm7fNTJ5om0/ZAJwNwNkAnA3A2QCcDcDZAJwNwNkAnOkv+QFmJk+0zVMzk09pmydmJk+1zdtmJp/SNp8yM/kJ2uZNG4CzATgbgLMBOBuAswE4G4CzATgbgLMBOF/5IdrmbW3zL5qZPNU2T8xMnmqbN81MnmqbJ9rmbTOT724DcDYAZwNwNgBnA3A2AGcDcDYAZwNwpr/kZTMTfq9t3jYzeaJtnpqZPNE2b5uZfErbfMrM5Km2edMG4GwAzgbgbADOBuBsAM4G4GwAzgbgfOXD2uZvMjP5lLZ5YmbyVNt8d23ztpnJp7TNp2wAzgbgbADOBuBsAM4G4GwAzgbgbADOBuB85YeYmXxK2/yrZiZPtM2nzEw+pW2empl8dxuAswE4G4CzATgbgLMBOBuAswE4G4DzFfiNtnliZvIvmpk81Tbf3QbgbADOBuBsAM4G4GwAzgbgbADOBuB8hb/GzOSJtnlqZvLdtc1TM5Mn2uaJmclTM5O3tc2bNgBnA3A2AGcDcDYAZwNwNgBnA3A2AGcDcL7yQ7QN75iZPNU2T8xM3tY2nzIzeaJt3jYz+ZQNwNkAnA3A2QCcDcDZAJwNwNkAnA3A+cqHzUz4bzOTp9rmiZnJ32Rm8lTbfHdt8ykbgLMBOBuAswE4G4CzATgbgLMBOBuAswE4018C8MsG4GwAzgbgbADOBuBsAM4G4GwAzgbgbADOBuBsAM4G4GwAzgbgbADOBuBsAM4G4PwPUsMDHZKeYDwAAAAASUVORK5CYII=" alt="QR HVC-ALONE-12345">
+        </div>
+        <div class="qr-code-text">HVC-ALONE-12345</div>
+        <div class="qr-info">
+          <strong>Phạm Quốc Tuấn</strong> • Vé 1/1<br>
+          <span style="font-size:12px; color:#785A5E;">Vé FanZone (Stage Pass QR) (ORD-123456789)</span>
+          
+        </div>
+        <div class="qr-expected" style="background:#059669; color:#fff;">
+          Dự kiến: OK (Hợp lệ, cho vào)
+        </div>
+      </div>
+    
+      <div class="qr-card">
+        <div class="qr-img-box">
+          <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQQAAAEECAYAAADOCEoKAAAAAklEQVR4AewaftIAAASgSURBVO3BOQ4cCQwEsJIw//+y1kGlXnTQxvggOfdDAH7YANQGoDYAtQGoDUBtAGoDUBuA2gDUBqA2ALUBqA1AbQBqA1AbgNoA1AagNgC1AahPfoGZCf/v7vK2mcnb7i7fMjPh/91d3rQBqA1AbQBqA1AbgNoA1AagNgC1AagNQH3yZXeXv8nM5E0zk7fdXd42M3nq7vKmu8vfZGbyLRuA2gDUBqA2ALUBqA1AbQBqA1AbgPrkDzEz+Za7y7fcXZ6amfD/Zibfcnf53W0AagNQG4DaANQGoDYAtQGoDUBtAGoDUBuA2gDUBqA2ALUBqA1AbQBqA1AbgNoA1Cf81mYm3zQz4d+xAagNQG0AagNQG4DaANQGoDYAtQGoT/4Qd5d/0d3lqZnJEzOTt91d/gR3F35uA1AbgNoA1AagNgC1AagNQG0AagNQG4D65MtmJvzczOSpu8sTM5On7i5PzEyeuru8aWbCOzYAtQGoDUBtAGoDUBuA2gDUBqA2ADX3Q/inzEyeurvw79gA1AagNgC1AagNQG0AagNQG4DaANQnv8DM5Km7yxMzkyfuLk/NTJ64uzw1M3ni7vK2mcm3zEyeurt8y8zkibvL22YmT9xdvmUDUBuA2gDUBqA2ALUBqA1AbQBqA1AbgPrkF7i7vO3u8sTM5JvuLm+amXzTzOSJu8u3zEyeurvwcxuA2gDUBqA2ALUBqA1AbQBqA1AbgPrkF5iZPHV3+ZvMTJ64u7zt7vK2mcnbZiZvurt8y8zkb7IBqA1AbQBqA1AbgNoA1AagNgC1AagNQM39kD/AzORPcHd508zkbXeXp2Ymb7u7fMvM5FvuLr+7DUBtAGoDUBuA2gDUBqA2ALUBqA1AffILzEyeurt8y93lbTOTb7m7PDEzedvd5W0zk2+5uzwxM3nbzOSpu8ubNgC1AagNQG0AagNQG4DaANQGoDYAtQGoT36Bu8vb7i5/grvLm2YmT81Mnri7PDUz+Za7yxMzk6fuLk/MTP5FG4DaANQGoDYAtQGoDUBtAGoDUBuA+uQXmJnw/+4uT9xdnpqZvO3u8sTM5G13l7fNTJ64u/yLNgC1AagNQG0AagNQG4DaANQGoDYA9cmX3V3+JjOT393M5G13l2+5uzw1M3liZvItd5dv2QDUBqA2ALUBqA1AbQBqA1AbgNoA1AagPvlDzEy+5e7yLTOTt91d3jYz+ZvcXf5FG4DaANQGoDYAtQGoDUBtAGoDUBuA+oTf2t3lbTOTt91d3jYzeeLu8raZybfcXb5lA1AbgNoA1AagNgC1AagNQG0AagNQn/Bbm5k8dXd5293lbTOTv8Xd5W0zk6fuLm/aANQGoDYAtQGoDUBtAGoDUBuA2gDUBqA++UPcXf5Fd5e33V3eNjP5lpnJU3eXJ+4ub5uZ/O42ALUBqA1AbQBqA1AbgNoA1AagNgD1yZfNTPi5mclTd5dvubs8NTP53c1M3nZ3eWJm8i0bgNoA1AagNgC1AagNQG0AagNQG4DaANTcDwH4YQNQG4DaANQGoDYAtQGoDUBtAGoDUBuA2gDUBqA2ALUBqA1AbQBqA1AbgNoA1H/u0/wWbghsmQAAAABJRU5ErkJggg==" alt="QR HVC-FAKE-INVALID">
+        </div>
+        <div class="qr-code-text">HVC-FAKE-INVALID</div>
+        <div class="qr-info">
+          <strong>Khách Không Có Vé</strong> • Vé Lạ<br>
+          <span style="font-size:12px; color:#785A5E;">Vé Giả Mạo (ORD-FAKE)</span>
+          
+        </div>
+        <div class="qr-expected" style="background:#dc2626; color:#fff;">
+          Dự kiến: INVALID (Mã không tồn tại)
+        </div>
+      </div>
+    
+  </div>
+</body>
+</html>

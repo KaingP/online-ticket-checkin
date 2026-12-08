@@ -1,0 +1,35 @@
+{
+  "name": "soatve-hungvuong",
+  "version": "1.1.0",
+  "description": "Hệ thống soát vé offline cho sự kiện Hùng Vương Concert: GAME ON",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "import": "node import.js",
+    "export": "node export.js",
+    "make-qr": "node scripts/make-test-qr.js",
+    "build:release": "node scripts/build-release.js",
+    "test": "node tests/test.js",
+    "test:specs": "node tests/test_drive_specs.js",
+    "test:ui": "node tests/test_ui.js",
+    "test:all": "node tests/test.js && node tests/test_drive_specs.js && node tests/test_fixes.js && node tests/test_ui.js",
+    "test:fixes": "node tests/test_fixes.js"
+  },
+  "keywords": [
+    "ticket-checkin",
+    "offline-lan",
+    "sqlite-wal",
+    "express"
+  ],
+  "author": "Antigravity Engineering",
+  "license": "ISC",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "html5-qrcode": "^2.3.8",
+    "qrcode": "^1.5.4"
+  }
+}
