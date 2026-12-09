@@ -35,25 +35,13 @@ scanticket/
 │   └── key.pem                 # Khóa bí mật SSL
 ├── public/
 │   ├── index.html              # Giao diện duy nhất: Cổng soát vé + Nhập/Xuất/Ghi chú/Xóa/Backup
-│   ├── test-qr.html            # Trang hiển thị bộ mã QR mẫu để test camera
 │   └── html5-qrcode.min.js     # Thư viện giải mã QR cục bộ
-├── scripts/
-│   └── make-test-qr.js         # Sinh file PNG & HTML bộ mã QR kiểm thử
 ├── docs/
 │   ├── HUONG_DAN_HE_THONG.md   # Tài liệu instruction toàn diện hệ thống (file này)
 │   └── diagrams/               # Sơ đồ luồng nghiệp vụ và kiến trúc hệ thống
-├── data/
-│   ├── tickets.db              # CSDL SQLite chính (tự tạo khi import/start)
-│   ├── backup/                 # Thư mục lưu tự động tối đa 20 bản sao lưu SQLite mỗi 5 phút
-│   ├── screenshots/            # Ảnh chụp giao diện xuất ra từ test_ui.js
-│   └── test_qrs/               # Ảnh QR mẫu phục vụ kiểm thử
-└── tests/
-    ├── setup-test-db.js        # Trỏ bộ test sang SQLite tạm, bảo vệ data/tickets.db thật
-    ├── fixtures/tickets.json   # Dữ liệu vé GIẢ LẬP dùng cho bộ test và make-qr
-    ├── test.js                 # Bộ kiểm thử lõi (6 bài test nghiệp vụ, concurrency, offline)
-    ├── test_fixes.js           # Kiểm thử hồi quy: import PayOS, check-in tay, thống kê
-    ├── test_drive_specs.js     # Bộ kiểm thử đối chiếu 4 sơ đồ đặc tả
-    └── test_ui.js              # Bộ kiểm thử UI tĩnh + Headless Chromium CDP (bao gồm camera stream & Flash)
+└── data/
+    ├── tickets.db              # CSDL SQLite chính (tự tạo khi import/start)
+    └── backup/                 # Thư mục lưu tự động tối đa 20 bản sao lưu SQLite mỗi 5 phút
 ```
 
 ---
@@ -271,39 +259,14 @@ Các khóa hỗ trợ trên mỗi phần tử: `ticketCode`/`code`, `customerNam
 
 ---
 
-## PHẦN 7. BỘ KIỂM THỬ TỰ ĐỘNG (AUTOMATED TESTING)
+## PHẦN 7. QUY TRÌNH SAO LƯU & XỬ LÝ SỰ CỐ KHẨN CẤP
 
-Trước mỗi lần triển khai hoặc cập nhật mã nguồn, chạy toàn bộ bộ test để xác minh hệ thống:
-
-```bash
-npm run test:all
-```
-
-Chi tiết 3 tầng kiểm thử:
-1. **`npm test` (`tests/test.js`):**
-   - Import dữ liệu mẫu & đối chiếu số lượng.
-   - Kiểm tra phản hồi tuần tự: `OK`, `DUPLICATE`, `INVALID`, vé check-in sẵn, vé `CANCELLED` (`NOT_VALID_STATUS`).
-   - Stress-test **20 request song song** cùng 1 mã vé (bắt buộc đúng `1 OK` và `19 DUPLICATE`).
-   - Vé cùng đơn hàng (`Vé 1/2` và `Vé 2/2`) check-in độc lập.
-   - Kiểm tra tính toàn vẹn Export → Re-import.
-   - Xác minh không chứa bất kỳ liên kết Internet/CDN nào.
-   - Toàn bộ bộ test chạy trên file SQLite tạm (`tests/setup-test-db.js`), **không** xóa dữ liệu thật trong `data/tickets.db`.
-2. **`npm run test:specs` (`tests/test_drive_specs.js`):**
-   - Đối chiếu đầy đủ 4 sơ đồ luồng nghiệp vụ: Import CSV/JSON hợp lệ & lỗi, Dashboard, Soát QR + Note + lỗi, Check-in thủ công, Lọc danh sách, Chi tiết vé.
-3. **`npm run test:ui` (`tests/test_ui.js`):**
-   - **Tier 1 (Static):** Viewport mobile, offline purity, bảo toàn toàn bộ DOM IDs, đồng bộ màu Crimson `#AF1C2B` & Blush `#FCF1F2` trên 2 file (`index.html`, `test-qr.html`), responsive media queries, viewport-fitted modals, touch target `>= 44px`.
-   - **Tier 2 (Runtime Headless Chromium CDP):** Render thật trên Desktop (`1280x800`) và Mobile (`375x667`), kiểm tra modal bounding box, nút **Tải lại**, mô phỏng luồng video canvas stream thật quét QR đo thời gian nhận diện (`< 1500ms`), kiểm tra tỷ lệ cảm biến chống méo (`640x480` và `1280x720`), bật/tắt **⚡ Flash**, chống bật sáng giả khi thiết bị không hỗ trợ Torch, kiểm tra nút popup nằm gọn trong viewport và chụp ảnh xác minh vào `data/screenshots/`.
-
----
-
-## PHẦN 8. QUY TRÌNH SAO LƯU & XỬ LÝ SỰ CỐ KHẨN CẤP
-
-### 8.1. Cơ chế bảo vệ dữ liệu
+### 7.1. Cơ chế bảo vệ dữ liệu
 - **SQLite WAL Mode:** Mọi lượt check-in được ghi ngay lập tức xuống đĩa an toàn.
 - **Auto Backup 5 phút/lần:** Server tự sao lưu nóng vào `data/backup/tickets_backup_YYYYMMDD_HHMMSS.db` và tự động giữ tối đa 20 bản mới nhất.
 - **Xuất dữ liệu cuối sự kiện:** Chạy `npm run export` (hoặc bấm trực tiếp **📥 JSON / 📊 CSV / 💾 Backup DB** trên trang chính `/`) để lưu báo cáo tổng kết.
 
-### 8.2. Bảng xử lý nhanh sự cố hiện trường
+### 7.2. Bảng xử lý nhanh sự cố hiện trường
 | Sự cố | Nguyên nhân thường gặp | Cách xử lý tức thì |
 | :--- | :--- | :--- |
 | Hiện banner đỏ `⚠ MẤT KẾT NỐI ĐẾN MÁY CHỦ` | Điện thoại rớt Wi-Fi hoặc đổi sang 4G | Kết nối lại đúng Wi-Fi sự kiện, tắt dữ liệu di động nếu cần, rồi bấm **🔄 Tải lại**. |

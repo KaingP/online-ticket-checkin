@@ -27,7 +27,7 @@ const APP_FILES = [
   'server.js', 'db.js', 'import.js', 'export.js',
   'package.json', 'package-lock.json',
   'start.bat', 'start.sh', 'start.command',
-  'CHANGELOG.md', 'README.md', 'sample-tickets.json',
+  'CHANGELOG.md', 'README.md',
   'public',
   'scripts/open-firewall.bat'
 ];

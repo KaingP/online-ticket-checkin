@@ -91,7 +91,8 @@ if not exist "node_modules\better-sqlite3\package.json" set "NEED_INSTALL=1"
 if not exist "node_modules\qrcode\package.json" set "NEED_INSTALL=1"
 if "%NEED_INSTALL%"=="1" (
     echo [*] Dang cai dat thu vien cho lan chay dau tien ^(can Internet^), vui long doi...
-    call npm install --omit=dev --no-audit --no-fund
+    rem --ignore-scripts: better-sqlite3 da kem san ban dung cho moi may, khong can Visual Studio de bien dich
+    call npm install --omit=dev --ignore-scripts --no-audit --no-fund
     if errorlevel 1 (
         echo.
         echo [LOI] Cai dat thu vien that bai! Kiem tra Internet roi chay lai file nay.
@@ -102,9 +103,15 @@ if "%NEED_INSTALL%"=="1" (
 )
 node -e "require('better-sqlite3')" >nul 2>nul
 if errorlevel 1 (
-    echo [*] Dang sua thu vien SQLite cho may nay...
-    call npm rebuild better-sqlite3 >nul 2>nul
-    node -e "require('better-sqlite3')" >nul 2>nul || call npm install --omit=dev --no-audit --no-fund
+    echo [*] Dang cai lai thu vien SQLite cho may nay ^(can Internet^)...
+    if exist "node_modules\better-sqlite3" rmdir /s /q "node_modules\better-sqlite3"
+    call npm install --omit=dev --ignore-scripts --no-audit --no-fund
+    node -e "require('better-sqlite3')" >nul 2>nul
+    if errorlevel 1 (
+        echo.
+        echo [LOI] Khong nap duoc thu vien SQLite. Xoa thu muc node_modules roi chay lai file nay.
+        goto :fail
+    )
 )
 
 :: ---------------------------------------------------------------------

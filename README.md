@@ -6,8 +6,9 @@ Phần mềm soát vé bằng mã QR. **Một laptop** làm máy chủ, **điệ
 
 ## 1. Mở phần mềm trên laptop
 
-1. Giải nén file `SoatVe-GameOn-Windows-x64.zip` ra một thư mục, ví dụ ra Desktop.
+1. Giải nén file `.zip` của phần mềm ra một thư mục, ví dụ ra Desktop.
 2. Mở thư mục vừa giải nén và **nhấp đúp vào `start.bat`**.
+   - Nếu tải phần mềm từ GitHub (nút **Code → Download ZIP**): lần chạy đầu tiên cần có **Internet** khoảng 1–2 phút để phần mềm tự tải những thứ cần thiết. Từ lần sau không cần Internet nữa.
    - Lần đầu, Windows hỏi quyền: bấm **Yes**. Nếu bấm No, điện thoại sẽ không kết nối được.
    - Nếu hiện màn hình xanh "Windows protected your PC": bấm **More info → Run anyway**.
 3. Trình duyệt tự mở **trang quản lý**. Một cửa sổ đen cũng hiện ra, trong đó có **mã QR** để nhân viên kết nối.
@@ -25,8 +26,6 @@ Dùng máy Mac thì nhấp đúp vào `start.command` thay cho `start.bat`.
 2. Bấm **Nhập file**, chọn file danh sách vé (`.json` hoặc `.csv`). Sau đó kiểm tra tổng số vé hiện trên trang có đúng không.
 3. Cắm sạc laptop và tắt chế độ ngủ (Sleep), để máy không tự tắt giữa chừng.
 4. Cho mỗi nhân viên kết nối điện thoại (mục 3) và **thử quét 1 vé**.
-
-> **Muốn chạy thử trước?** Bấm **Nhập file** và chọn `sample-tickets.json` có sẵn trong thư mục phần mềm. File này chứa 34 vé **giả** để tập dượt. Tập xong nhớ bấm **Xóa tất cả** trước khi nhập vé thật.
 
 ---
 

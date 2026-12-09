@@ -61,11 +61,14 @@ echo "[*] Node.js: $(node -v)"
 # 2. Thu vien
 if [ ! -d "node_modules/express" ] || [ ! -d "node_modules/better-sqlite3" ] || [ ! -d "node_modules/qrcode" ]; then
   echo "[*] Dang cai dat thu vien lan dau (can Internet), vui long doi..."
-  npm install --omit=dev --no-audit --no-fund || exit 1
+  # --ignore-scripts: better-sqlite3 da kem san ban dung cho moi may, khong can trinh bien dich C++
+  npm install --omit=dev --ignore-scripts --no-audit --no-fund || exit 1
 fi
 if ! node -e "require('better-sqlite3')" >/dev/null 2>&1; then
   echo "[*] Dang dong bo lai thu vien SQLite cho may nay..."
-  npm rebuild better-sqlite3 >/dev/null 2>&1 || npm install --omit=dev --no-audit --no-fund || exit 1
+  rm -rf node_modules/better-sqlite3
+  npm install --omit=dev --ignore-scripts --no-audit --no-fund || exit 1
+  node -e "require('better-sqlite3')" >/dev/null 2>&1 || { echo "[LOI] Khong nap duoc thu vien SQLite. Xoa thu muc node_modules roi chay lai."; exit 1; }
 fi
 
 if [ ! -f "data/tickets.db" ]; then

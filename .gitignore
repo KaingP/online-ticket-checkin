@@ -28,11 +28,8 @@ data/
 !/package-lock.json
 tickets*.json
 tickets*.csv
-!tests/fixtures/tickets.json
 *Orders*.json
 *orders*.json
-# File vé mẫu (dữ liệu GIẢ) được phép commit
-!/sample-tickets.json
 
 # Goi phat hanh (kem Node.js + thu vien, rat nang) va Node portable tu tai
 release/
