@@ -572,6 +572,14 @@ app.get('/api/tickets', (req, res) => {
       params.push(p, p, p, p);
     }
 
+    // Ẩn vé trống (không có thông tin khách). Khi đang tìm kiếm thì vẫn hiện để tra được mã.
+    const hideBlank = toStr(req.query.hideBlank) === '1' && !search;
+    const baseWhere = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
+    const blankCount = hideBlank
+      ? db.prepare(`SELECT COUNT(*) AS n FROM tickets ${baseWhere ? baseWhere + ' AND' : 'WHERE'} is_blank_ticket(name, phone) = 1`).get(...params).n
+      : 0;
+    if (hideBlank) whereClauses.push('is_blank_ticket(name, phone) = 0');
+
     const whereSql = whereClauses.length > 0 ? `WHERE ${whereClauses.join(' AND ')}` : '';
     const countSql = `SELECT COUNT(*) AS total FROM tickets ${whereSql}`;
     const total = db.prepare(countSql).get(...params).total;
@@ -608,6 +616,7 @@ app.get('/api/tickets', (req, res) => {
       page,
       limit,
       totalPages: Math.max(1, Math.ceil(total / limit)),
+      hiddenBlank: blankCount,
       tickets
     });
   } catch (err) {

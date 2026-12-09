@@ -482,6 +482,31 @@
       display: flex;
       align-items: center;
     }
+    .blank-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      min-height: 46px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 1px solid var(--search-input-border);
+      background: var(--search-input-bg);
+      color: var(--search-input-color);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s, background 0.15s, color 0.15s;
+    }
+    .blank-toggle:hover {
+      border-color: var(--primary);
+    }
+    .blank-toggle[aria-pressed="true"] {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
     .search-clear {
       position: absolute;
       right: 8px;
@@ -1479,11 +1504,17 @@
         min-width: 100%;
       }
       .search-box {
-        width: 100%;
+        width: auto;
+        flex: 1;
+        min-width: 0;
       }
       .search-input {
         font-size: 16px;
         min-height: 42px;
+      }
+      .blank-toggle {
+        min-height: 42px;
+        padding: 0 10px;
       }
       .badge-status {
         min-height: 44px;
@@ -2192,6 +2223,10 @@
           <input type="text" id="search-input" class="search-input" placeholder="Tìm kiếm mã vé (phím /)" onkeydown="handleSearchKey(event)">
           <button class="search-clear" id="search-clear-btn" onclick="clearSearch()">✕</button>
         </div>
+        <button type="button" class="blank-toggle" id="btn-blank-toggle" aria-pressed="false" onclick="toggleHideBlank()" title="Ẩn/hiện vé chưa có thông tin khách (tên &quot;Khách hàng&quot;, SĐT 0900000000)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="blank-toggle-label">Ẩn vé trống</span>
+        </button>
       </div>
     </section>
 
@@ -2497,6 +2532,10 @@
     let currentFilter = 'all'; // 'all', 'checked', 'unchecked' (Diagram 3: 'all' là mặc định)
     let currentSearch = '';
     let currentPage = 1;
+    // Ẩn vé trống (vé phát sẵn chưa có thông tin khách) — nhớ lựa chọn trên máy này
+    let hideBlank = false;
+    try { hideBlank = localStorage.getItem('hideBlankTickets') === '1'; } catch (e) {}
+    let lastHiddenBlank = 0;
     // Máy tính hiển thị 50 vé/trang, điện thoại 20 vé/trang
     const pageLimit = window.matchMedia('(min-width: 769px)').matches ? 50 : 20;
     let latestRecentScans = [];
@@ -2668,11 +2707,14 @@
           page: currentPage,
           limit: pageLimit
         });
+        if (hideBlank) params.set('hideBlank', '1');
 
         const res = await fetch(`/api/tickets?${params.toString()}`);
         if (!res.ok) throw new Error('Không thể tải danh sách vé');
         const data = await res.json();
 
+        lastHiddenBlank = data.hiddenBlank || 0;
+        updateBlankToggle();
         renderTable(data.tickets, data.total, data.page, data.totalPages);
         document.getElementById('offline-alert').style.display = 'none';
         return true;
@@ -2695,6 +2737,21 @@
       } else {
         showToast('Không thể kết nối đến máy chủ', true);
       }
+    }
+
+    function updateBlankToggle() {
+      const btn = document.getElementById('btn-blank-toggle');
+      if (!btn) return;
+      btn.setAttribute('aria-pressed', hideBlank ? 'true' : 'false');
+      document.getElementById('blank-toggle-label').innerText = hideBlank ? 'Hiện vé trống' : 'Ẩn vé trống';
+    }
+
+    function toggleHideBlank() {
+      hideBlank = !hideBlank;
+      try { localStorage.setItem('hideBlankTickets', hideBlank ? '1' : '0'); } catch (e) {}
+      currentPage = 1;
+      updateBlankToggle();
+      loadTickets();
     }
 
     // Đổi bộ lọc theo thẻ Dashboard (Diagram 3: Lọc danh sách theo Dashboard)
@@ -2825,7 +2882,8 @@
 
     function renderPagination(total, page, totalPages) {
       const info = document.getElementById('page-info');
-      info.innerText = `Tổng cộng ${total} vé • Trang ${page}/${totalPages}`;
+      const hiddenText = hideBlank && lastHiddenBlank > 0 ? ` (đã ẩn ${lastHiddenBlank} vé trống)` : '';
+      info.innerText = `Tổng cộng ${total} vé${hiddenText} • Trang ${page}/${totalPages}`;
 
       const controls = document.getElementById('page-controls');
       controls.innerHTML = '';
