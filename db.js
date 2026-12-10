@@ -67,19 +67,7 @@ function getDb() {
   instance.exec(SCHEMA_SQL);
   addColumnIfMissing(instance, 'issued_at', 'TEXT');
   addColumnIfMissing(instance, 'note', 'TEXT');
-  instance.function('is_blank_ticket', { deterministic: true }, (name, phone) => (isBlankTicket(name, phone) ? 1 : 0));
   return instance;
-}
-
-// "Vé trống": vé phát sẵn chưa gắn khách (tên để trống hoặc tên chung "Khách hàng",
-// SĐT trống hoặc số giả dạng 0900000000). Vé vẫn hợp lệ để quét, chỉ ẩn được khỏi danh sách.
-function isBlankTicket(name, phone) {
-  const n = String(name || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
-    .replace(/đ/gi, 'd').toLowerCase().replace(/\s+/g, ' ').trim();
-  const p = String(phone || '').replace(/\D/g, '');
-  const placeholderName = n === '' || n === 'khach hang' || n === 'khach';
-  const placeholderPhone = p === '' || /^0\d0{8}$/.test(p);
-  return placeholderName && placeholderPhone;
 }
 
 function closeDb() {
@@ -89,4 +77,4 @@ function closeDb() {
   }
 }
 
-module.exports = { getDb, closeDb, isBlankTicket, DB_PATH, DATA_DIR, DEFAULT_DB_PATH };
+module.exports = { getDb, closeDb, DB_PATH, DATA_DIR, DEFAULT_DB_PATH };
