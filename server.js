@@ -14,7 +14,7 @@ const express = require('express');
 const QRCode = require('qrcode');
 const { getDb, closeDb, DATA_DIR } = require('./db');
 const { exportData } = require('./export');
-const { importTicketsData } = require('./import');
+const { importTicketsData, getCccd } = require('./import');
 
 // Biến môi trường
 const PORT = parseInt(process.env.PORT || '443', 10);
@@ -624,9 +624,11 @@ app.get('/api/tickets/:code', (req, res) => {
   }
 
   let paymentInfo = '';
+  let cccd = '';
   try {
     if (ticket.raw_json) {
       const parsed = JSON.parse(ticket.raw_json);
+      cccd = getCccd(parsed);
       const parts = [];
       if (parsed.issuedBy) parts.push(`Nguồn: ${parsed.issuedBy}`);
       if (parsed.payosOrderCode) parts.push(`Mã GD: ${parsed.payosOrderCode}`);
@@ -642,6 +644,7 @@ app.get('/api/tickets/:code', (req, res) => {
     name: ticket.name,
     email: ticket.email,
     phone: ticket.phone,
+    cccd,
     orderId: ticket.order_id,
     label: ticket.label,
     type: ticket.type,

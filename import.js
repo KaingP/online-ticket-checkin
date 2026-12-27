@@ -147,6 +147,19 @@ function normalizePhone(val) {
   return s;
 }
 
+// Lấy số CCCD/CMND từ vé, chấp nhận các tên trường hay gặp (không phân biệt hoa/thường, dấu cách, _ và -)
+const CCCD_KEYS = ['cccd', 'socccd', 'cccdnumber', 'customercccd', 'cmnd', 'socmnd', 'căncước', 'căncướccôngdân', 'citizenid', 'idcard', 'idcardnumber'];
+function getCccd(item) {
+  if (!item || typeof item !== 'object') return '';
+  for (const [key, val] of Object.entries(item)) {
+    if (!CCCD_KEYS.includes(key.normalize('NFC').toLowerCase().replace(/[\s_-]/g, ''))) continue;
+    const s = toStr(val);
+    // CCCD có 12 số và luôn bắt đầu bằng 0; Excel/JSON lưu dạng số sẽ làm mất 1-2 số 0 đầu
+    if (s) return /^[1-9]\d{9,10}$/.test(s) ? s.padStart(12, '0') : s;
+  }
+  return '';
+}
+
 // Lấy danh sách vé từ các cấu trúc JSON hay gặp:
 //  { tickets: { CODE: {...} } }, { tickets: [...] }, { orders: [...] }, { data: [...] }, [...], { CODE: {...} }, hoặc 1 object đơn/vé
 function extractJsonTickets(data) {
@@ -277,6 +290,7 @@ function importTicketsData(rawContent, filename = '') {
     const codeIdx = findIndex(['mã vé', 'ticketcode', 'ticket_code', 'code', 'mã']);
     const nameIdx = findIndex(['họ tên', 'tên khách hàng', 'customername', 'tên', 'name']);
     const phoneIdx = findIndex(['số điện thoại', 'sđt', 'phone', 'điện thoại']);
+    const cccdIdx = findIndex(['cccd', 'cmnd', 'căn cước', 'citizenid', 'citizen_id']);
     const emailIdx = findIndex(['email', 'thư điện tử']);
     const orderIdIdx = findIndex(['mã đơn hàng', 'orderid', 'order_id', 'đơn hàng']);
     const labelIdx = findIndex(['số thứ tự vé', 'số lượng vé', 'ticketlabel', 'label', 'vé số']);
@@ -303,6 +317,7 @@ function importTicketsData(rawContent, filename = '') {
         ticketCode: code,
         customerName: nameIdx !== -1 ? row[nameIdx] : '',
         phone: phoneIdx !== -1 ? row[phoneIdx] : '',
+        cccd: cccdIdx !== -1 ? row[cccdIdx] : '',
         email: emailIdx !== -1 ? row[emailIdx] : '',
         orderId: orderIdIdx !== -1 ? row[orderIdIdx] : '',
         ticketLabel: labelIdx !== -1 ? row[labelIdx] : 'Vé 1/1',
@@ -467,4 +482,4 @@ if (require.main === module) {
   runImport(filePath);
 }
 
-module.exports = { runImport, importTicketsData, parseCSV, db, toStr, toBool, normalizeStatus };
+module.exports = { runImport, importTicketsData, parseCSV, db, toStr, toBool, normalizeStatus, getCccd };

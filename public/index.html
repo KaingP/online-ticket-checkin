@@ -2268,6 +2268,10 @@
             <span class="detail-val" id="m-phone">--</span>
           </div>
           <div class="detail-row">
+            <span class="detail-key">CCCD:</span>
+            <span class="detail-val" id="m-cccd">--</span>
+          </div>
+          <div class="detail-row">
             <span class="detail-key">Thời điểm mua vé:</span>
             <span class="detail-val" id="m-issued">--</span>
           </div>
@@ -3113,6 +3117,7 @@
         document.getElementById('m-name').innerText = t.name || '-';
         document.getElementById('m-email').innerText = t.email || '-';
         document.getElementById('m-phone').innerText = t.phone || '-';
+        document.getElementById('m-cccd').innerText = t.cccd || '-';
         document.getElementById('m-issued').innerText = formatTime(t.issuedAt) || '-';
         document.getElementById('m-order').innerText = t.orderId || '-';
         document.getElementById('m-payment').innerText = t.paymentInfo || 'PAYOS_AUTO';

@@ -206,6 +206,7 @@ File CSV (UTF-8 hoặc UTF-8 BOM, phân tách dấu phẩy `,`, hỗ trợ chu�
 | **Mã vé** | `Mã vé`, `ticketCode`, `code`, `mã` | **Có** |
 | **Họ tên** | `Họ tên`, `Tên khách hàng`, `Tên`, `customerName`, `name` | Không |
 | **Số điện thoại** | `Số điện thoại`, `SĐT`, `phone`, `điện thoại` | Không |
+| **CCCD** | `CCCD`, `Số CCCD`, `CMND`, `căn cước`, `citizenId` | Không |
 | **Email** | `Email`, `thư điện tử` | Không |
 | **Mã đơn hàng** | `Mã đơn hàng`, `orderId`, `đơn hàng` | Không |
 | **Số lượng / STT vé** | `Số thứ tự vé`, `Số lượng vé`, `ticketLabel`, `label`, `vé số` | Không |
