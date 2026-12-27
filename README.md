@@ -67,6 +67,7 @@ Dùng máy Mac thì nhấp đúp vào `start.command` thay cho `start.bat`.
 - Bấm **Tất cả / Đã soát / Chưa soát** để lọc danh sách vé.
 - **Ô tìm kiếm:** gõ mã vé, tên, số điện thoại hoặc mã đơn hàng.
 - **Khách bị hỏng mã QR:** tìm vé của khách, bấm vào ô **Chưa soát ▼** rồi chọn **Đã soát**.
+- **Xem mã vé đầy đủ và CCCD:** danh sách che 4 ký tự cuối của mã vé bằng `****`. Bấm vào vé để xem mã đầy đủ, CCCD và thông tin khách.
 - **Thêm ghi chú cho vé:** bấm vào vé để mở chi tiết, rồi sửa ghi chú. Ghi chú sẽ hiện lên khi quét vé đó.
 - **Lịch sử quét:** xem 20 lượt quét gần nhất.
 - Bấm **Tải lại** để cập nhật số liệu mới nhất.

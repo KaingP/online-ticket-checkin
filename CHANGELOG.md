@@ -1,5 +1,10 @@
 # Nhật ký thay đổi
 
+## [Chưa phát hành]
+
+- Danh sách vé che 4 ký tự cuối của mã vé bằng `****`; bấm vào vé để xem mã đầy đủ.
+- Bảng chi tiết vé có thêm mục **CCCD**, đọc từ file JSON/CSV khi nhập và tự khôi phục số `0` đầu bị Excel cắt mất.
+
 ## [1.1.0] - 2026-11-28 — Bản chính thức cho sự kiện
 
 ### Sửa lỗi nhập dữ liệu PayOS
