@@ -576,11 +576,13 @@
       min-height: 32px;
       transition: background 0.15s;
     }
-    /* Làm mờ mã vé trong danh sách; bấm vào vé để xem mã đầy đủ */
+    /* Làm mờ 4 ký tự cuối của mã vé trong danh sách; bấm vào vé để xem mã đầy đủ */
     .col-code .ticket-code-link {
-      filter: blur(5px);
       -webkit-user-select: none;
       user-select: none;
+    }
+    .ticket-code-blur {
+      filter: blur(5px);
     }
     .ticket-code-link:hover {
       background: #FCF1F2;
@@ -2749,7 +2751,10 @@
           const codeLink = document.createElement('span');
           codeLink.className = 'ticket-code-link';
           if (t.note) codeLink.title = `Ghi chú: ${t.note}`;
-          codeLink.textContent = t.code;
+          const codeTail = document.createElement('span');
+          codeTail.className = 'ticket-code-blur';
+          codeTail.textContent = t.code.slice(-4);
+          codeLink.append(t.code.slice(0, -4), codeTail);
           codeLink.addEventListener('click', () => viewTicketDetail(t.code));
           codeCell.appendChild(codeLink);
 
