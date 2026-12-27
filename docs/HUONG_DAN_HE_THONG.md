@@ -141,8 +141,8 @@ Bảng hiển thị phân trang mỗi **20 vé/trang** với **10 cột**:
 `STT | Tên khách hàng | Email | Thời điểm mua vé | Mã vé | Số lượng vé | Trạng thái | Thời điểm check in | Ghi chú | Xóa`
 
 1. **Xem chi tiết vé, Sao chép mã vé & Ghi chú:**
-   - Nhấp trực tiếp vào **Mã vé** màu đỏ (ví dụ `HVC-DEMO04-1004`) để mở modal **Chi tiết mã vé**.
-   - Xem đầy đủ: Mã vé (**nhấp trực tiếp vào mã vé hoặc nút `📋` để copy nhanh**), Họ tên, Email, SĐT, Thời điểm mua vé, Mã đơn hàng, Thông tin thanh toán, Số lượng/Loại vé, Trạng thái, Thời điểm check-in và **Ghi chú**.
+   - Nhấp trực tiếp vào **Mã vé** màu đỏ (danh sách che 4 ký tự cuối, ví dụ `HVC-DEMO04-****`) để mở modal **Chi tiết mã vé** với mã đầy đủ.
+   - Xem đầy đủ: Mã vé (**nhấp trực tiếp vào mã vé hoặc nút `📋` để copy nhanh**), Họ tên, Email, SĐT, CCCD (nếu file nhập có), Thời điểm mua vé, Mã đơn hàng, Thông tin thanh toán, Số lượng/Loại vé, Trạng thái, Thời điểm check-in và **Ghi chú**.
    - Trong bảng hoặc ngay trong Chi tiết vé, bấm vào thẻ **`🏷 ...`**, **`+ Ghi chú`** hoặc **✏ Sửa** để thêm/sửa/xóa ghi chú (có sẵn gợi ý `voucher nước`, `quà tặng áo`, `khách VIP`).
    - Bấm **🗑** ở cột **Xóa** (hoặc **🗑 Xóa vé** trong modal Chi tiết vé) để xóa từng vé sau khi xác nhận.
 2. **Danh sách chọn Trạng thái (`Chưa soát` / `Đã soát`) & Xác nhận chuyển đổi:**
@@ -206,6 +206,7 @@ File CSV (UTF-8 hoặc UTF-8 BOM, phân tách dấu phẩy `,`, hỗ trợ chu�
 | **Mã vé** | `Mã vé`, `ticketCode`, `code`, `mã` | **Có** |
 | **Họ tên** | `Họ tên`, `Tên khách hàng`, `Tên`, `customerName`, `name` | Không |
 | **Số điện thoại** | `Số điện thoại`, `SĐT`, `phone`, `điện thoại` | Không |
+| **CCCD** | `CCCD`, `Số CCCD`, `CMND`, `căn cước`, `citizenId` | Không |
 | **Email** | `Email`, `thư điện tử` | Không |
 | **Mã đơn hàng** | `Mã đơn hàng`, `orderId`, `đơn hàng` | Không |
 | **Số lượng / STT vé** | `Số thứ tự vé`, `Số lượng vé`, `ticketLabel`, `label`, `vé số` | Không |

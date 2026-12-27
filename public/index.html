@@ -576,6 +576,11 @@
       min-height: 32px;
       transition: background 0.15s;
     }
+    /* Mã trong danh sách đã bị che nên không cho bôi đen để sao chép; bấm vào vé để xem mã đầy đủ */
+    .col-code .ticket-code-link {
+      -webkit-user-select: none;
+      user-select: none;
+    }
     .ticket-code-link:hover {
       background: #FCF1F2;
       text-decoration: underline;
@@ -2263,6 +2268,10 @@
             <span class="detail-val" id="m-phone">--</span>
           </div>
           <div class="detail-row">
+            <span class="detail-key">CCCD:</span>
+            <span class="detail-val" id="m-cccd">--</span>
+          </div>
+          <div class="detail-row">
             <span class="detail-key">Thời điểm mua vé:</span>
             <span class="detail-val" id="m-issued">--</span>
           </div>
@@ -2743,7 +2752,8 @@
           const codeLink = document.createElement('span');
           codeLink.className = 'ticket-code-link';
           if (t.note) codeLink.title = `Ghi chú: ${t.note}`;
-          codeLink.textContent = t.code;
+          // Che 4 ký tự cuối của mã vé
+          codeLink.textContent = t.code.slice(0, -4) + '****';
           codeLink.addEventListener('click', () => viewTicketDetail(t.code));
           codeCell.appendChild(codeLink);
 
@@ -2808,7 +2818,7 @@
           const deleteBtn = document.createElement('button');
           deleteBtn.type = 'button';
           deleteBtn.className = 'btn-row-delete';
-          deleteBtn.title = `Xóa vé ${t.code}`;
+          deleteBtn.title = 'Xóa vé này';
           deleteBtn.setAttribute('aria-label', `Xóa vé ${t.code}`);
           deleteBtn.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
           deleteBtn.addEventListener('click', (e) => deleteTicket(t.code, e));
@@ -3107,6 +3117,7 @@
         document.getElementById('m-name').innerText = t.name || '-';
         document.getElementById('m-email').innerText = t.email || '-';
         document.getElementById('m-phone').innerText = t.phone || '-';
+        document.getElementById('m-cccd').innerText = t.cccd || '-';
         document.getElementById('m-issued').innerText = formatTime(t.issuedAt) || '-';
         document.getElementById('m-order').innerText = t.orderId || '-';
         document.getElementById('m-payment').innerText = t.paymentInfo || 'PAYOS_AUTO';
